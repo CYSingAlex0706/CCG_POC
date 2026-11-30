@@ -1,0 +1,43 @@
+{
+  "base": "http://sales.example.com",
+  "ctx": {
+    "view": "300c5032-8515-45ca-9d03-e66fb5654eb7",
+    "secure": false,
+    "recording": true
+  },
+  "calls": [
+    {
+      "tp": null
+    },
+    {
+      "tp": "00-729a327aa41af4d6098bf572f812a140-098bf572f812a140-01"
+    }
+  ],
+  "intake": [
+    [
+      "/v1/write/rum",
+      200
+    ],
+    [
+      "/v1/write/rum",
+      200
+    ],
+    [
+      "/v1/write/rum",
+      200
+    ],
+    [
+      "/v1/write/rum/replay",
+      200
+    ],
+    [
+      "/v1/write/rum/replay",
+      200
+    ],
+    [
+      "/v1/write/rum/replay",
+      200
+    ]
+  ],
+  "errors": []
+}

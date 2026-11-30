@@ -1,0 +1,14 @@
+[
+  {
+    "eventReadable": true,
+    "fieldObserved": true,
+    "rawValuePresent": false,
+    "maskedInputEvent": true
+  },
+  {
+    "eventReadable": true,
+    "fieldObserved": false,
+    "rawValuePresent": false,
+    "maskedInputEvent": false
+  }
+]

@@ -1,0 +1,183 @@
+{
+  "rum": [
+    {
+      "app_id": "CCG_AKS_SALES_HK",
+      "resource_status": "200",
+      "resource_url_path": "/api/documents",
+      "service": "ccg-aks-sales-web",
+      "session_id": "cc4ab3ce-c559-456f-bb9b-78a46828dd63",
+      "time": 1796024879567,
+      "trace_id": "729a327aa41af4d6098bf572f812a140",
+      "view_id": "300c5032-8515-45ca-9d03-e66fb5654eb7"
+    }
+  ],
+  "spans": [
+    {
+      "host": "aks-app-47998410-vmss000000",
+      "parent_id": "2770347966797788296",
+      "pod_name": "properties-web-node-dddf86b46-ttg6m",
+      "resource": "     SELECT id, reference, property_address, city, property_type, price,            sale_date, status, document_type, updated_at       FROM sale_documents     ORDER BY sale_date DESC   ",
+      "service": "ccg-aks-sales-api-mssql",
+      "span_id": "6062516421508159165",
+      "time": 1796024879613,
+      "trace_id": "729a327aa41af4d6098bf572f812a140"
+    },
+    {
+      "host": "aks-app-47998410-vmss000000",
+      "parent_id": "2770347966797788296",
+      "pod_name": "properties-web-node-dddf86b46-ttg6m",
+      "resource": "SELECT 1;",
+      "service": "ccg-aks-sales-api-mssql",
+      "span_id": "930243854865470859",
+      "time": 1796024879610,
+      "trace_id": "729a327aa41af4d6098bf572f812a140"
+    },
+    {
+      "host": "aks-app-47998410-vmss000000",
+      "parent_id": "2594383483963048349",
+      "pod_name": "properties-web-node-dddf86b46-ttg6m",
+      "resource": "<anonymous>",
+      "service": "ccg-aks-sales-api",
+      "span_id": "2770347966797788296",
+      "time": 1796024879610,
+      "trace_id": "729a327aa41af4d6098bf572f812a140"
+    },
+    {
+      "host": "aks-app-47998410-vmss000000",
+      "parent_id": "2708631953559268368",
+      "pod_name": "properties-web-node-dddf86b46-ttg6m",
+      "resource": "bound dispatch",
+      "service": "ccg-aks-sales-api",
+      "span_id": "2594383483963048349",
+      "time": 1796024879610,
+      "trace_id": "729a327aa41af4d6098bf572f812a140"
+    },
+    {
+      "host": "aks-app-47998410-vmss000000",
+      "parent_id": "2708631953559268368",
+      "pod_name": "properties-web-node-dddf86b46-ttg6m",
+      "resource": "<anonymous>",
+      "service": "ccg-aks-sales-api",
+      "span_id": "5553222709093226519",
+      "time": 1796024879610,
+      "trace_id": "729a327aa41af4d6098bf572f812a140"
+    },
+    {
+      "host": "aks-app-47998410-vmss000000",
+      "parent_id": "2708631953559268368",
+      "pod_name": "properties-web-node-dddf86b46-ttg6m",
+      "resource": "jsonParser",
+      "service": "ccg-aks-sales-api",
+      "span_id": "2267682898387973977",
+      "time": 1796024879610,
+      "trace_id": "729a327aa41af4d6098bf572f812a140"
+    },
+    {
+      "host": "aks-app-47998410-vmss000000",
+      "parent_id": "2708631953559268368",
+      "pod_name": "properties-web-node-dddf86b46-ttg6m",
+      "resource": "expressInit",
+      "service": "ccg-aks-sales-api",
+      "span_id": "6278279900092235793",
+      "time": 1796024879610,
+      "trace_id": "729a327aa41af4d6098bf572f812a140"
+    },
+    {
+      "host": "aks-app-47998410-vmss000000",
+      "parent_id": "2708631953559268368",
+      "pod_name": "properties-web-node-dddf86b46-ttg6m",
+      "resource": "query",
+      "service": "ccg-aks-sales-api",
+      "span_id": "7134266101289045381",
+      "time": 1796024879610,
+      "trace_id": "729a327aa41af4d6098bf572f812a140"
+    },
+    {
+      "host": "aks-app-47998410-vmss000000",
+      "parent_id": "687913242241179968",
+      "pod_name": "properties-web-node-dddf86b46-ttg6m",
+      "resource": "GET /api/documents",
+      "service": "ccg-aks-sales-api",
+      "span_id": "2708631953559268368",
+      "time": 1796024879610,
+      "trace_id": "729a327aa41af4d6098bf572f812a140"
+    },
+    {
+      "host": null,
+      "parent_id": "0",
+      "pod_name": null,
+      "resource": "/api/documents",
+      "service": "ccg-aks-sales-web",
+      "span_id": "098bf572f812a140",
+      "time": 1796024879567,
+      "trace_id": "729a327aa41af4d6098bf572f812a140"
+    }
+  ],
+  "logs": [
+    {
+      "msg": "http_request",
+      "pod_name": "properties-web-node-dddf86b46-ttg6m",
+      "service": "ccg-aks-sales-api",
+      "source": "ccg-aks-sales-api",
+      "span_id": "5553222709093226519",
+      "status": "info",
+      "time": 1796024881477,
+      "trace_id": "729a327aa41af4d6098bf572f812a140"
+    },
+    {
+      "msg": "db_query",
+      "pod_name": "properties-web-node-dddf86b46-ttg6m",
+      "service": "ccg-aks-sales-api",
+      "source": "ccg-aks-sales-api",
+      "span_id": "2770347966797788296",
+      "status": "info",
+      "time": 1796024881477,
+      "trace_id": "729a327aa41af4d6098bf572f812a140"
+    }
+  ],
+  "host": [
+    {
+      "host": "aks-app-47998410-vmss000000",
+      "last(usage_user)": 2.970047822803,
+      "time": 1796025109513
+    }
+  ],
+  "pod": [
+    {
+      "last(cpu_usage_millicores)": 1,
+      "last(mem_usage)": 54796288,
+      "last(ready)": 1,
+      "pod_name": "properties-web-node-dddf86b46-ttg6m",
+      "time": 1796025107164
+    }
+  ],
+  "sql": [
+    {
+      "last(cpu_percent)": 0,
+      "last(log_write_percent)": 0,
+      "last(physical_data_read_percent)": 0,
+      "service": "ccg-aks-sales-api-mssql",
+      "time": 1796024940000
+    }
+  ],
+  "stdout": [
+    {
+      "message": "{\"level\":\"info\",\"msg\":\"aks_acceptance_stdout\"}",
+      "msg": "aks_acceptance_stdout",
+      "pod_name": "properties-web-node-dddf86b46-ttg6m",
+      "source": "ccg-aks-sales-api",
+      "status": "info",
+      "time": 1796025043513
+    }
+  ],
+  "stderr": [
+    {
+      "message": "{\"level\":\"error\",\"msg\":\"aks_acceptance_stderr\"}",
+      "msg": "aks_acceptance_stderr",
+      "pod_name": "properties-web-node-dddf86b46-ttg6m",
+      "source": "ccg-aks-sales-api",
+      "status": "error",
+      "time": 1796025043513
+    }
+  ]
+}

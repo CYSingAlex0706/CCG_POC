@@ -1,5 +1,8 @@
 # AKS + Azure SQL observability release
 
+[Illustrated integration SOP](docs/SOP.en.md) · [中文版图文 SOP](docs/SOP.zh-CN.md)
+
+
 The AKS image is built from the standalone `app/` directory. Its business code and dependency lockfile come from clean release `c047495`. The additions are browser RUM and ddtrace log correlation. DataKit and its admission operator are installed at cluster level. The image connects to an existing, initialized Azure SQL database. Select a Linux/amd64 node pool.
 
 ## 1. Select the environment

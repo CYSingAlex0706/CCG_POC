@@ -1,5 +1,8 @@
 # 将已有 Azure SQL 的 AKS 应用接入观测云
 
+[全栈可观测接入图文 SOP](docs/SOP.zh-CN.md) · [English SOP](docs/SOP.en.md)
+
+
 应用镜像的独立源码位于 `app/`，业务代码和依赖锁定文件取自纯净版本 `c047495`。在 Linux/amd64 AKS 上准备好可连通、已含业务表和数据的 Azure SQL，即可在新的业务命名空间安装。
 
 1. **选择目标。** 在已登录 Azure CLI 和 kubectl 的发布机拉取合并后的主线，进入 `k8s/aks-guance`。按英文指南的第一组命令设置 AKS 上下文、集群名、业务命名空间、ACR、环境标签和香港工作空间 Web RUM 应用 ID。确认 ACR 支持云构建，AKS 节点有拉取镜像的权限。

@@ -1,0 +1,2409 @@
+{
+  "dashboardBindSet": [],
+  "dashboardExtend": {
+    "groupUnfoldStatus": {
+      "App": true,
+      "CPU/内存": false,
+      "overview": true
+    }
+  },
+  "dashboardMapping": [],
+  "dashboardOwnerType": "inner",
+  "dashboardType": "CUSTOM",
+  "declaration": {
+    "business": "",
+    "organization": ""
+  },
+  "iconSet": {
+    "icon": null,
+    "url": "https://cn6-static-res.guance.one/dataflux-template/dashboard/zh/azure_sqlserver/azure_sqlserver.png"
+  },
+  "identifier": "",
+  "main": {
+    "chartGroupPos": [
+      "chtg_24ed321ca2604a99ad03592ca92e831f",
+      "chtg_6453d0b81d784d2cbc8e0a256e902ca5"
+    ],
+    "charts": [
+      {
+        "chartGroupUUID": "chtg_24ed321ca2604a99ad03592ca92e831f",
+        "extend": {
+          "fixedGroupByTime": null,
+          "fixedTime": "",
+          "isRefresh": false,
+          "settings": {
+            "alias": [],
+            "bgColor": "",
+            "changeWorkspace": false,
+            "colors": [],
+            "compareType": "",
+            "currentChartType": "singlestat",
+            "downsample": "last",
+            "fixedTime": "",
+            "fontColor": "#2DF059",
+            "globalUnit": [
+              "digital",
+              "B"
+            ],
+            "isSampling": true,
+            "isTimeInterval": false,
+            "levels": [],
+            "lineColor": "#3AB8FF",
+            "mappings": [],
+            "openCompare": false,
+            "openThousandsSeparator": true,
+            "precision": "2",
+            "sequenceChartType": "line",
+            "showFieldMapping": false,
+            "showLine": true,
+            "showLineAxis": false,
+            "showTitle": true,
+            "timeInterval": "auto",
+            "titleDesc": "",
+            "unitType": "global",
+            "units": []
+          }
+        },
+        "group": {
+          "name": "overview"
+        },
+        "name": "已分配的数据空间",
+        "pos": {
+          "h": 5,
+          "w": 5,
+          "x": 14,
+          "y": 5
+        },
+        "prevGroupName": null,
+        "queries": [
+          {
+            "color": "",
+            "datasource": "dataflux",
+            "name": "",
+            "qtype": "dql",
+            "query": {
+              "additionalFields": null,
+              "alias": "data",
+              "code": "A",
+              "dataSource": "azure_sql_servers_databases",
+              "field": "allocated_data_storage_average",
+              "fieldFunc": "last",
+              "fieldType": "float",
+              "fill": null,
+              "fillNum": null,
+              "filters": [
+                {
+                  "id": "bd4b9f52-6c61-4259-90a0-d69f0201e215",
+                  "logic": "and",
+                  "name": "resource_id",
+                  "op": "=",
+                  "type": "",
+                  "value": "/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/aks-chinachem-hk-poc/providers/microsoft.sql/servers/sql-chinachem-hk-poc-0959/databases/properties",
+                  "values": []
+                },
+                {
+                  "id": "5d07d64b-6a59-43d6-884f-01327d28ff8c",
+                  "logic": "and",
+                  "name": "account_name",
+                  "op": "=",
+                  "type": "",
+                  "value": "CCG_AKS_SQL_HK",
+                  "values": []
+                }
+              ],
+              "funcList": [],
+              "groupBy": [
+                "resource_group"
+              ],
+              "groupByTime": "",
+              "labelOp": "",
+              "namespace": "metric",
+              "q": "series_sum(\"M::`azure_sql_servers_databases`:(last(`allocated_data_storage_average`) AS `data`) { `resource_id` = '/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/aks-chinachem-hk-poc/providers/microsoft.sql/servers/sql-chinachem-hk-poc-0959/databases/properties' and `account_name` = 'CCG_AKS_SQL_HK' } BY `resource_group`\")",
+              "queryFuncs": [
+                {
+                  "args": [],
+                  "name": "series_sum"
+                }
+              ],
+              "type": "simple",
+              "withLabels": []
+            },
+            "type": "singlestat",
+            "unit": ""
+          }
+        ],
+        "type": "singlestat",
+        "uuid": "chrt_b5f071d3353943b485ce9bc002bc6444"
+      },
+      {
+        "chartGroupUUID": "chtg_6453d0b81d784d2cbc8e0a256e902ca5",
+        "extend": {
+          "fixedGroupByTime": null,
+          "fixedTime": "",
+          "isRefresh": true,
+          "settings": {
+            "alias": [],
+            "bgColor": "",
+            "changeWorkspace": false,
+            "colors": [],
+            "compareType": "",
+            "currentChartType": "singlestat",
+            "downsample": "last",
+            "fixedTime": "",
+            "fontColor": "#2DF059",
+            "globalUnit": [],
+            "isSampling": true,
+            "isTimeInterval": false,
+            "levels": [],
+            "lineColor": "#3AB8FF",
+            "mappings": [],
+            "openCompare": false,
+            "openThousandsSeparator": true,
+            "precision": "2",
+            "sequenceChartType": "line",
+            "showFieldMapping": false,
+            "showLine": true,
+            "showLineAxis": false,
+            "showTitle": true,
+            "timeInterval": "auto",
+            "titleDesc": "",
+            "unitType": "global",
+            "units": []
+          }
+        },
+        "group": {
+          "name": "App"
+        },
+        "name": "计费的应用 CPU",
+        "pos": {
+          "h": 6,
+          "w": 8,
+          "x": 0,
+          "y": 0
+        },
+        "prevGroupName": null,
+        "queries": [
+          {
+            "color": "",
+            "datasource": "dataflux",
+            "name": "",
+            "qtype": "dql",
+            "query": {
+              "additionalFields": null,
+              "alias": "data",
+              "code": "A",
+              "dataSource": "azure_sql_servers_databases",
+              "field": "app_cpu_billed_total",
+              "fieldFunc": "last",
+              "fieldType": "float",
+              "fill": null,
+              "fillNum": null,
+              "filters": [
+                {
+                  "id": "c4c4f444-5bf4-4e40-b703-1bb9b320308f",
+                  "logic": "and",
+                  "name": "resource_id",
+                  "op": "=",
+                  "type": "",
+                  "value": "/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/aks-chinachem-hk-poc/providers/microsoft.sql/servers/sql-chinachem-hk-poc-0959/databases/properties",
+                  "values": []
+                },
+                {
+                  "id": "9b6b503f-7ad9-4f15-9517-386b2f331bf1",
+                  "logic": "and",
+                  "name": "account_name",
+                  "op": "=",
+                  "type": "",
+                  "value": "CCG_AKS_SQL_HK",
+                  "values": []
+                }
+              ],
+              "funcList": [],
+              "groupBy": [
+                "resource_group"
+              ],
+              "groupByTime": "",
+              "labelOp": "",
+              "namespace": "metric",
+              "q": "series_sum(\"M::`azure_sql_servers_databases`:(last(`app_cpu_billed_total`) AS `data`) { `resource_id` = '/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/aks-chinachem-hk-poc/providers/microsoft.sql/servers/sql-chinachem-hk-poc-0959/databases/properties' and `account_name` = 'CCG_AKS_SQL_HK' } BY `resource_group`\")",
+              "queryFuncs": [
+                {
+                  "args": [],
+                  "name": "series_sum"
+                }
+              ],
+              "type": "simple",
+              "withLabels": []
+            },
+            "type": "singlestat",
+            "unit": ""
+          }
+        ],
+        "type": "singlestat",
+        "uuid": "chrt_fc54c860ed81473aae3dcbfde05ed2a8"
+      },
+      {
+        "chartGroupUUID": "chtg_6453d0b81d784d2cbc8e0a256e902ca5",
+        "extend": {
+          "fixedGroupByTime": null,
+          "fixedTime": "",
+          "isRefresh": false,
+          "settings": {
+            "alias": [],
+            "bgColor": "",
+            "changeWorkspace": false,
+            "colors": [],
+            "compareType": "",
+            "currentChartType": "singlestat",
+            "downsample": "last",
+            "fixedTime": "",
+            "fontColor": "#2DF059",
+            "globalUnit": [
+              "percent",
+              "percent"
+            ],
+            "isSampling": true,
+            "isTimeInterval": false,
+            "levels": [],
+            "lineColor": "#3AB8FF",
+            "mappings": [],
+            "openCompare": false,
+            "openThousandsSeparator": true,
+            "precision": "2",
+            "sequenceChartType": "line",
+            "showFieldMapping": false,
+            "showLine": true,
+            "showLineAxis": false,
+            "showTitle": true,
+            "timeInterval": "auto",
+            "titleDesc": "",
+            "unitType": "global",
+            "units": []
+          }
+        },
+        "group": {
+          "name": "App"
+        },
+        "name": "应用 CPU 使用率",
+        "pos": {
+          "h": 6,
+          "w": 8,
+          "x": 8,
+          "y": 0
+        },
+        "prevGroupName": null,
+        "queries": [
+          {
+            "color": "",
+            "datasource": "dataflux",
+            "name": "",
+            "qtype": "dql",
+            "query": {
+              "additionalFields": null,
+              "alias": "data",
+              "code": "A",
+              "dataSource": "azure_sql_servers_databases",
+              "field": "app_cpu_percent_average",
+              "fieldFunc": "last",
+              "fieldType": "float",
+              "fill": null,
+              "fillNum": null,
+              "filters": [
+                {
+                  "id": "cb00eea6-5d73-4b16-855e-d21c1250c1db",
+                  "logic": "and",
+                  "name": "resource_id",
+                  "op": "=",
+                  "type": "",
+                  "value": "/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/aks-chinachem-hk-poc/providers/microsoft.sql/servers/sql-chinachem-hk-poc-0959/databases/properties",
+                  "values": []
+                },
+                {
+                  "id": "10cc8b37-ab37-4291-a52e-3335125be4f5",
+                  "logic": "and",
+                  "name": "account_name",
+                  "op": "=",
+                  "type": "",
+                  "value": "CCG_AKS_SQL_HK",
+                  "values": []
+                }
+              ],
+              "funcList": [],
+              "groupBy": [
+                "resource_group"
+              ],
+              "groupByTime": "",
+              "labelOp": "",
+              "namespace": "metric",
+              "q": "series_sum(\"M::`azure_sql_servers_databases`:(last(`app_cpu_percent_average`) AS `data`) { `resource_id` = '/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/aks-chinachem-hk-poc/providers/microsoft.sql/servers/sql-chinachem-hk-poc-0959/databases/properties' and `account_name` = 'CCG_AKS_SQL_HK' } BY `resource_group`\")",
+              "queryFuncs": [
+                {
+                  "args": [],
+                  "name": "series_sum"
+                }
+              ],
+              "type": "simple",
+              "withLabels": []
+            },
+            "type": "singlestat",
+            "unit": ""
+          }
+        ],
+        "type": "singlestat",
+        "uuid": "chrt_5b689620b4c14ea8a51f7a38c6f5d94c"
+      },
+      {
+        "chartGroupUUID": "chtg_6453d0b81d784d2cbc8e0a256e902ca5",
+        "extend": {
+          "fixedGroupByTime": null,
+          "fixedTime": "",
+          "isRefresh": false,
+          "settings": {
+            "alias": [],
+            "bgColor": "",
+            "changeWorkspace": false,
+            "colors": [],
+            "compareType": "",
+            "currentChartType": "singlestat",
+            "downsample": "last",
+            "fixedTime": "",
+            "fontColor": "#2DF059",
+            "globalUnit": [
+              "percent",
+              "percent"
+            ],
+            "isSampling": true,
+            "isTimeInterval": false,
+            "levels": [],
+            "lineColor": "#3AB8FF",
+            "mappings": [],
+            "openCompare": false,
+            "openThousandsSeparator": true,
+            "precision": "2",
+            "sequenceChartType": "line",
+            "showFieldMapping": false,
+            "showLine": true,
+            "showLineAxis": false,
+            "showTitle": true,
+            "timeInterval": "auto",
+            "titleDesc": "",
+            "unitType": "global",
+            "units": []
+          }
+        },
+        "group": {
+          "name": "App"
+        },
+        "name": "应用内存使用率",
+        "pos": {
+          "h": 6,
+          "w": 8,
+          "x": 16,
+          "y": 0
+        },
+        "prevGroupName": null,
+        "queries": [
+          {
+            "color": "",
+            "datasource": "dataflux",
+            "name": "",
+            "qtype": "dql",
+            "query": {
+              "additionalFields": null,
+              "alias": "data",
+              "code": "A",
+              "dataSource": "azure_sql_servers_databases",
+              "field": "app_memory_percent_average",
+              "fieldFunc": "last",
+              "fieldType": "float",
+              "fill": null,
+              "fillNum": null,
+              "filters": [
+                {
+                  "id": "fd3250e2-95bb-4a3e-8385-d97f9f88cd74",
+                  "logic": "and",
+                  "name": "resource_id",
+                  "op": "=",
+                  "type": "",
+                  "value": "/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/aks-chinachem-hk-poc/providers/microsoft.sql/servers/sql-chinachem-hk-poc-0959/databases/properties",
+                  "values": []
+                },
+                {
+                  "id": "a38c1fa0-3ca2-4aa4-87bf-8fd61bad517a",
+                  "logic": "and",
+                  "name": "account_name",
+                  "op": "=",
+                  "type": "",
+                  "value": "CCG_AKS_SQL_HK",
+                  "values": []
+                }
+              ],
+              "funcList": [],
+              "groupBy": [
+                "resource_group"
+              ],
+              "groupByTime": "",
+              "labelOp": "",
+              "namespace": "metric",
+              "q": "series_sum(\"M::`azure_sql_servers_databases`:(last(`app_memory_percent_average`) AS `data`) { `resource_id` = '/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/aks-chinachem-hk-poc/providers/microsoft.sql/servers/sql-chinachem-hk-poc-0959/databases/properties' and `account_name` = 'CCG_AKS_SQL_HK' } BY `resource_group`\")",
+              "queryFuncs": [
+                {
+                  "args": [],
+                  "name": "series_sum"
+                }
+              ],
+              "type": "simple",
+              "withLabels": []
+            },
+            "type": "singlestat",
+            "unit": ""
+          }
+        ],
+        "type": "singlestat",
+        "uuid": "chrt_da8deecc58b04a329d4be9ff851f3e0a"
+      },
+      {
+        "chartGroupUUID": "chtg_24ed321ca2604a99ad03592ca92e831f",
+        "extend": {
+          "fixedGroupByTime": null,
+          "fixedTime": "",
+          "isRefresh": false,
+          "settings": {
+            "alias": [],
+            "bgColor": "",
+            "changeWorkspace": false,
+            "colors": [],
+            "compareType": "",
+            "currentChartType": "singlestat",
+            "downsample": "last",
+            "fixedTime": "",
+            "fontColor": "#14AD37",
+            "globalUnit": [],
+            "isSampling": true,
+            "isTimeInterval": false,
+            "levels": [
+              {
+                "bgColor": "",
+                "fontColor": "",
+                "lineColor": "",
+                "operation": "=",
+                "value": [
+                  "N/A"
+                ]
+              }
+            ],
+            "lineColor": "#3AB8FF",
+            "mappings": [
+              {
+                "mappingVal": "0",
+                "operation": "=",
+                "originalVal": [
+                  "N/A"
+                ]
+              }
+            ],
+            "openCompare": false,
+            "openThousandsSeparator": true,
+            "precision": "2",
+            "sequenceChartType": "line",
+            "showFieldMapping": false,
+            "showLine": true,
+            "showLineAxis": false,
+            "showTitle": true,
+            "timeInterval": "auto",
+            "titleDesc": "",
+            "unitType": "global",
+            "units": []
+          }
+        },
+        "group": {
+          "name": "overview"
+        },
+        "name": "成功的连接数",
+        "pos": {
+          "h": 5,
+          "w": 5,
+          "x": 9,
+          "y": 5
+        },
+        "prevGroupName": null,
+        "queries": [
+          {
+            "color": "",
+            "datasource": "dataflux",
+            "name": "",
+            "qtype": "dql",
+            "query": {
+              "alias": "data",
+              "code": "A",
+              "dataSource": "azure_sql_servers_databases",
+              "dataSourceFunc": "",
+              "field": "connection_successful_total",
+              "fieldFunc": "last",
+              "fill": null,
+              "fillNum": null,
+              "filters": [
+                {
+                  "id": "6a875a75-091f-45bb-9b7e-ae5d8d718d38",
+                  "logic": "and",
+                  "name": "resource_id",
+                  "op": "=",
+                  "type": "",
+                  "value": "/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/aks-chinachem-hk-poc/providers/microsoft.sql/servers/sql-chinachem-hk-poc-0959/databases/properties",
+                  "values": []
+                },
+                {
+                  "id": "fd73bb5e-526c-4a40-9979-38691227d8b1",
+                  "logic": "and",
+                  "name": "account_name",
+                  "op": "=",
+                  "type": "",
+                  "value": "CCG_AKS_SQL_HK",
+                  "values": []
+                }
+              ],
+              "funcList": [],
+              "groupBy": [],
+              "groupByTime": "",
+              "index": "",
+              "indexes": [],
+              "interval": "",
+              "labelOp": "",
+              "namespace": "metric",
+              "q": "M::`azure_sql_servers_databases`:(last(`connection_successful_total`) AS `data`) { `resource_id` = '/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/aks-chinachem-hk-poc/providers/microsoft.sql/servers/sql-chinachem-hk-poc-0959/databases/properties' and `account_name` = 'CCG_AKS_SQL_HK' }",
+              "queryFuncs": [],
+              "type": "dql",
+              "withLabels": []
+            },
+            "type": "singlestat",
+            "unit": ""
+          }
+        ],
+        "type": "singlestat",
+        "uuid": "chrt_0caf01ea11a0432283840f2a7535f605"
+      },
+      {
+        "chartGroupUUID": "chtg_24ed321ca2604a99ad03592ca92e831f",
+        "extend": {
+          "fixedGroupByTime": null,
+          "fixedTime": "",
+          "isRefresh": false,
+          "settings": {
+            "alias": [],
+            "bgColor": "",
+            "changeWorkspace": false,
+            "colors": [],
+            "compareType": "",
+            "currentChartType": "singlestat",
+            "downsample": "last",
+            "fixedTime": "",
+            "fontColor": "",
+            "globalUnit": [],
+            "isSampling": true,
+            "isTimeInterval": false,
+            "levels": [
+              {
+                "bgColor": "",
+                "fontColor": "#F4AC4B",
+                "lineColor": "",
+                "operation": "=",
+                "value": [
+                  "N/A"
+                ]
+              },
+              {
+                "bgColor": "",
+                "fontColor": "#F4AC4B",
+                "lineColor": "",
+                "operation": ">=",
+                "value": [
+                  "0"
+                ]
+              }
+            ],
+            "lineColor": "#3AB8FF",
+            "mappings": [
+              {
+                "mappingVal": "0",
+                "operation": "=",
+                "originalVal": [
+                  "N/A"
+                ]
+              }
+            ],
+            "openCompare": false,
+            "openThousandsSeparator": true,
+            "precision": "2",
+            "sequenceChartType": "line",
+            "showFieldMapping": false,
+            "showLine": false,
+            "showLineAxis": false,
+            "showTitle": true,
+            "timeInterval": "auto",
+            "titleDesc": "",
+            "unitType": "global",
+            "units": []
+          }
+        },
+        "group": {
+          "name": "overview"
+        },
+        "name": "失败的连接数",
+        "pos": {
+          "h": 5,
+          "w": 5,
+          "x": 9,
+          "y": 10
+        },
+        "prevGroupName": null,
+        "queries": [
+          {
+            "color": "",
+            "datasource": "dataflux",
+            "name": "",
+            "qtype": "dql",
+            "query": {
+              "alias": "data",
+              "code": "A",
+              "dataSource": "azure_sql_servers_databases",
+              "field": "connection_failed_user_error_total",
+              "fieldFunc": "last",
+              "fieldType": "float",
+              "fill": null,
+              "fillNum": null,
+              "filters": [
+                {
+                  "id": "d8a543b7-c295-4fd2-ba14-d531d13bb1b1",
+                  "logic": "and",
+                  "name": "resource_id",
+                  "op": "=",
+                  "type": "",
+                  "value": "/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/aks-chinachem-hk-poc/providers/microsoft.sql/servers/sql-chinachem-hk-poc-0959/databases/properties",
+                  "values": []
+                },
+                {
+                  "id": "c45f560e-8774-4089-bf16-4971d264b9ed",
+                  "logic": "and",
+                  "name": "account_name",
+                  "op": "=",
+                  "type": "",
+                  "value": "CCG_AKS_SQL_HK",
+                  "values": []
+                }
+              ],
+              "funcList": [],
+              "groupBy": [],
+              "groupByTime": "",
+              "labelOp": "",
+              "namespace": "metric",
+              "q": "M::`azure_sql_servers_databases`:(last(`connection_failed_user_error_total`) AS `data`) { `resource_id` = '/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/aks-chinachem-hk-poc/providers/microsoft.sql/servers/sql-chinachem-hk-poc-0959/databases/properties' and `account_name` = 'CCG_AKS_SQL_HK' }",
+              "queryFuncs": [],
+              "type": "simple",
+              "withLabels": []
+            },
+            "type": "singlestat",
+            "unit": ""
+          }
+        ],
+        "type": "singlestat",
+        "uuid": "chrt_3178d062ab1a478697d2d2d540b9c83b"
+      },
+      {
+        "chartGroupUUID": "chtg_24ed321ca2604a99ad03592ca92e831f",
+        "extend": {
+          "fixedGroupByTime": null,
+          "fixedTime": "",
+          "isRefresh": true,
+          "settings": {
+            "alias": [],
+            "bgColor": "",
+            "changeWorkspace": false,
+            "colors": [],
+            "compareType": "",
+            "currentChartType": "singlestat",
+            "downsample": "last",
+            "fixedTime": "",
+            "fontColor": "",
+            "globalUnit": [],
+            "isSampling": true,
+            "isTimeInterval": false,
+            "levels": [
+              {
+                "bgColor": "",
+                "fontColor": "#08DE8E",
+                "lineColor": "",
+                "operation": "=",
+                "value": [
+                  "100"
+                ]
+              },
+              {
+                "bgColor": "",
+                "fontColor": "#F2D845",
+                "lineColor": "",
+                "operation": "between",
+                "value": [
+                  99,
+                  99.999999
+                ]
+              },
+              {
+                "bgColor": "",
+                "fontColor": "#F0452D",
+                "lineColor": "",
+                "operation": "<",
+                "value": [
+                  "99"
+                ]
+              }
+            ],
+            "lineColor": "#3AB8FF",
+            "mappings": [],
+            "openCompare": false,
+            "openThousandsSeparator": true,
+            "precision": "2",
+            "sequenceChartType": "line",
+            "showFieldMapping": false,
+            "showLine": false,
+            "showLineAxis": false,
+            "showTitle": true,
+            "timeInterval": "auto",
+            "titleDesc": "",
+            "unitType": "global",
+            "units": []
+          }
+        },
+        "group": {
+          "name": "overview"
+        },
+        "name": "SLA",
+        "pos": {
+          "h": 20,
+          "w": 9,
+          "x": 0,
+          "y": 0
+        },
+        "prevGroupName": null,
+        "queries": [
+          {
+            "color": "",
+            "datasource": "dataflux",
+            "name": "",
+            "qtype": "dql",
+            "query": {
+              "alias": "data",
+              "code": "A",
+              "dataSource": "azure_sql_servers_databases",
+              "dataSourceFunc": "",
+              "field": "availability_average",
+              "fieldFunc": "last",
+              "fill": null,
+              "fillNum": null,
+              "filters": [
+                {
+                  "id": "819a6beb-734a-4343-b65d-22c36fc20dcf",
+                  "logic": "and",
+                  "name": "resource_id",
+                  "op": "=",
+                  "type": "",
+                  "value": "/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/aks-chinachem-hk-poc/providers/microsoft.sql/servers/sql-chinachem-hk-poc-0959/databases/properties",
+                  "values": []
+                },
+                {
+                  "id": "93c3e6a0-e232-439c-8482-00df3e2d2b19",
+                  "logic": "and",
+                  "name": "account_name",
+                  "op": "=",
+                  "type": "",
+                  "value": "CCG_AKS_SQL_HK",
+                  "values": []
+                }
+              ],
+              "funcList": [],
+              "groupBy": [],
+              "groupByTime": "",
+              "index": "",
+              "indexes": [],
+              "interval": "",
+              "labelOp": "",
+              "namespace": "metric",
+              "q": "M::`azure_sql_servers_databases`:(last(`availability_average`) AS `data`) { `resource_id` = '/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/aks-chinachem-hk-poc/providers/microsoft.sql/servers/sql-chinachem-hk-poc-0959/databases/properties' and `account_name` = 'CCG_AKS_SQL_HK' }",
+              "queryFuncs": [],
+              "type": "dql",
+              "withLabels": []
+            },
+            "type": "singlestat",
+            "unit": ""
+          }
+        ],
+        "type": "singlestat",
+        "uuid": "chrt_2173b7da863d4c5d9e3aad2ac2d71b99"
+      },
+      {
+        "chartGroupUUID": "chtg_24ed321ca2604a99ad03592ca92e831f",
+        "extend": {
+          "fixedGroupByTime": null,
+          "fixedTime": "",
+          "isRefresh": false,
+          "settings": {
+            "alias": [],
+            "bgColor": "",
+            "changeWorkspace": false,
+            "colors": [],
+            "compareType": "",
+            "currentChartType": "singlestat",
+            "downsample": "last",
+            "fixedTime": "",
+            "fontColor": "#2DF059",
+            "globalUnit": [
+              "percent",
+              "percent"
+            ],
+            "isSampling": true,
+            "isTimeInterval": false,
+            "levels": [],
+            "lineColor": "#3AB8FF",
+            "mappings": [],
+            "openCompare": false,
+            "openThousandsSeparator": true,
+            "precision": "2",
+            "sequenceChartType": "line",
+            "showFieldMapping": false,
+            "showLine": true,
+            "showLineAxis": false,
+            "showTitle": true,
+            "timeInterval": "auto",
+            "titleDesc": "",
+            "unitType": "global",
+            "units": []
+          }
+        },
+        "group": {
+          "name": "overview"
+        },
+        "name": "CPU 使用率",
+        "pos": {
+          "h": 5,
+          "w": 5,
+          "x": 9,
+          "y": 0
+        },
+        "prevGroupName": null,
+        "queries": [
+          {
+            "color": "",
+            "datasource": "dataflux",
+            "name": "",
+            "qtype": "dql",
+            "query": {
+              "alias": "data",
+              "code": "A",
+              "dataSource": "azure_sql_servers_databases",
+              "dataSourceFunc": "",
+              "field": "cpu_percent_average",
+              "fieldFunc": "last",
+              "fill": null,
+              "fillNum": null,
+              "filters": [
+                {
+                  "id": "0120dc5b-d632-4e79-bba2-10b4b7b6043b",
+                  "logic": "and",
+                  "name": "resource_id",
+                  "op": "=",
+                  "type": "",
+                  "value": "/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/aks-chinachem-hk-poc/providers/microsoft.sql/servers/sql-chinachem-hk-poc-0959/databases/properties",
+                  "values": []
+                },
+                {
+                  "id": "26c6c9ac-61ef-4023-8d31-8ac4a4063ba9",
+                  "logic": "and",
+                  "name": "account_name",
+                  "op": "=",
+                  "type": "",
+                  "value": "CCG_AKS_SQL_HK",
+                  "values": []
+                }
+              ],
+              "funcList": [],
+              "groupBy": [
+                "resource_group"
+              ],
+              "groupByTime": "",
+              "index": "",
+              "indexes": [],
+              "interval": "",
+              "labelOp": "",
+              "namespace": "metric",
+              "q": "series_sum(\"M::`azure_sql_servers_databases`:(last(`cpu_percent_average`) AS `data`) { `resource_id` = '/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/aks-chinachem-hk-poc/providers/microsoft.sql/servers/sql-chinachem-hk-poc-0959/databases/properties' and `account_name` = 'CCG_AKS_SQL_HK' } BY `resource_group`\")",
+              "queryFuncs": [
+                {
+                  "args": [],
+                  "name": "series_sum"
+                }
+              ],
+              "type": "dql",
+              "withLabels": []
+            },
+            "type": "singlestat",
+            "unit": ""
+          }
+        ],
+        "type": "singlestat",
+        "uuid": "chrt_041799cddf2d42f88e36952a61635fee"
+      },
+      {
+        "chartGroupUUID": "chtg_24ed321ca2604a99ad03592ca92e831f",
+        "extend": {
+          "fixedGroupByTime": null,
+          "fixedTime": "",
+          "isRefresh": false,
+          "settings": {
+            "alias": [],
+            "bgColor": "",
+            "changeWorkspace": false,
+            "colors": [],
+            "compareType": "",
+            "currentChartType": "singlestat",
+            "downsample": "last",
+            "fixedTime": "",
+            "fontColor": "#DFEA5D",
+            "globalUnit": [],
+            "isSampling": true,
+            "isTimeInterval": false,
+            "levels": [],
+            "lineColor": "#3AB8FF",
+            "mappings": [],
+            "openCompare": false,
+            "openThousandsSeparator": true,
+            "precision": "2",
+            "sequenceChartType": "line",
+            "showFieldMapping": false,
+            "showLine": true,
+            "showLineAxis": false,
+            "showTitle": true,
+            "timeInterval": "auto",
+            "titleDesc": "",
+            "unitType": "global",
+            "units": []
+          }
+        },
+        "group": {
+          "name": "overview"
+        },
+        "name": "死锁",
+        "pos": {
+          "h": 5,
+          "w": 5,
+          "x": 14,
+          "y": 10
+        },
+        "prevGroupName": null,
+        "queries": [
+          {
+            "color": "",
+            "datasource": "dataflux",
+            "name": "",
+            "qtype": "dql",
+            "query": {
+              "alias": "data",
+              "code": "A",
+              "dataSource": "azure_sql_servers_databases",
+              "dataSourceFunc": "",
+              "field": "deadlock_total",
+              "fieldFunc": "last",
+              "fill": null,
+              "fillNum": null,
+              "filters": [
+                {
+                  "id": "0c980595-9251-4d88-b846-7a60eeca0301",
+                  "logic": "and",
+                  "name": "resource_id",
+                  "op": "=",
+                  "type": "",
+                  "value": "/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/aks-chinachem-hk-poc/providers/microsoft.sql/servers/sql-chinachem-hk-poc-0959/databases/properties",
+                  "values": []
+                },
+                {
+                  "id": "762a762f-6c5c-401a-8a8f-bc4a49b3537d",
+                  "logic": "and",
+                  "name": "account_name",
+                  "op": "=",
+                  "type": "",
+                  "value": "CCG_AKS_SQL_HK",
+                  "values": []
+                }
+              ],
+              "funcList": [],
+              "groupBy": [],
+              "groupByTime": "",
+              "index": "",
+              "indexes": [],
+              "interval": "",
+              "labelOp": "",
+              "namespace": "metric",
+              "q": "M::`azure_sql_servers_databases`:(last(`deadlock_total`) AS `data`) { `resource_id` = '/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/aks-chinachem-hk-poc/providers/microsoft.sql/servers/sql-chinachem-hk-poc-0959/databases/properties' and `account_name` = 'CCG_AKS_SQL_HK' }",
+              "queryFuncs": [],
+              "type": "dql",
+              "withLabels": []
+            },
+            "type": "singlestat",
+            "unit": ""
+          }
+        ],
+        "type": "singlestat",
+        "uuid": "chrt_16a8cbc07f8640e99d72196feb820b38"
+      },
+      {
+        "chartGroupUUID": "chtg_24ed321ca2604a99ad03592ca92e831f",
+        "extend": {
+          "fixedGroupByTime": null,
+          "fixedTime": "",
+          "isRefresh": false,
+          "settings": {
+            "alias": [],
+            "bgColor": "",
+            "changeWorkspace": false,
+            "colors": [],
+            "compareType": "",
+            "currentChartType": "singlestat",
+            "downsample": "last",
+            "fixedTime": "",
+            "fontColor": "#7AB2EF",
+            "globalUnit": [
+              "digital",
+              "B"
+            ],
+            "isSampling": true,
+            "isTimeInterval": false,
+            "levels": [],
+            "lineColor": "#3AB8FF",
+            "mappings": [],
+            "openCompare": false,
+            "openThousandsSeparator": true,
+            "precision": "2",
+            "sequenceChartType": "line",
+            "showFieldMapping": false,
+            "showLine": true,
+            "showLineAxis": false,
+            "showTitle": true,
+            "timeInterval": "auto",
+            "titleDesc": "",
+            "unitType": "global",
+            "units": []
+          }
+        },
+        "group": {
+          "name": "overview"
+        },
+        "name": "差异备份",
+        "pos": {
+          "h": 5,
+          "w": 5,
+          "x": 14,
+          "y": 15
+        },
+        "prevGroupName": null,
+        "queries": [
+          {
+            "color": "",
+            "datasource": "dataflux",
+            "name": "",
+            "qtype": "dql",
+            "query": {
+              "alias": "data",
+              "code": "A",
+              "dataSource": "azure_sql_servers_databases",
+              "dataSourceFunc": "",
+              "field": "diff_backup_size_bytes_maximum",
+              "fieldFunc": "last",
+              "fill": null,
+              "fillNum": null,
+              "filters": [
+                {
+                  "id": "9d851c6a-5538-4aa3-8592-eb37daa3ae90",
+                  "logic": "and",
+                  "name": "resource_id",
+                  "op": "=",
+                  "type": "",
+                  "value": "/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/aks-chinachem-hk-poc/providers/microsoft.sql/servers/sql-chinachem-hk-poc-0959/databases/properties",
+                  "values": []
+                },
+                {
+                  "id": "7f638fda-d8ea-4197-9678-30e5882e4f3d",
+                  "logic": "and",
+                  "name": "account_name",
+                  "op": "=",
+                  "type": "",
+                  "value": "CCG_AKS_SQL_HK",
+                  "values": []
+                }
+              ],
+              "funcList": [],
+              "groupBy": [],
+              "groupByTime": "",
+              "index": "",
+              "indexes": [],
+              "interval": "",
+              "labelOp": "",
+              "namespace": "metric",
+              "q": "M::`azure_sql_servers_databases`:(last(`diff_backup_size_bytes_maximum`) AS `data`) { `resource_id` = '/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/aks-chinachem-hk-poc/providers/microsoft.sql/servers/sql-chinachem-hk-poc-0959/databases/properties' and `account_name` = 'CCG_AKS_SQL_HK' }",
+              "queryFuncs": [],
+              "type": "dql",
+              "withLabels": []
+            },
+            "type": "singlestat",
+            "unit": ""
+          }
+        ],
+        "type": "singlestat",
+        "uuid": "chrt_1082dc9aab2e4d289ce639c9a155d502"
+      },
+      {
+        "chartGroupUUID": "chtg_24ed321ca2604a99ad03592ca92e831f",
+        "extend": {
+          "fixedGroupByTime": null,
+          "fixedTime": "",
+          "isRefresh": false,
+          "settings": {
+            "alias": [],
+            "bgColor": "",
+            "changeWorkspace": false,
+            "colors": [],
+            "compareType": "",
+            "currentChartType": "singlestat",
+            "downsample": "last",
+            "fixedTime": "",
+            "fontColor": "#7AB2EF",
+            "globalUnit": [
+              "digital",
+              "B"
+            ],
+            "isSampling": true,
+            "isTimeInterval": false,
+            "levels": [],
+            "lineColor": "#3AB8FF",
+            "mappings": [],
+            "openCompare": false,
+            "openThousandsSeparator": true,
+            "precision": "2",
+            "sequenceChartType": "line",
+            "showFieldMapping": false,
+            "showLine": true,
+            "showLineAxis": false,
+            "showTitle": true,
+            "timeInterval": "auto",
+            "titleDesc": "",
+            "unitType": "global",
+            "units": []
+          }
+        },
+        "group": {
+          "name": "overview"
+        },
+        "name": "全量备份",
+        "pos": {
+          "h": 5,
+          "w": 5,
+          "x": 9,
+          "y": 15
+        },
+        "prevGroupName": null,
+        "queries": [
+          {
+            "color": "",
+            "datasource": "dataflux",
+            "name": "",
+            "qtype": "dql",
+            "query": {
+              "alias": "data",
+              "code": "A",
+              "dataSource": "azure_sql_servers_databases",
+              "dataSourceFunc": "",
+              "field": "full_backup_size_bytes_maximum",
+              "fieldFunc": "last",
+              "fill": null,
+              "fillNum": null,
+              "filters": [
+                {
+                  "id": "c283cf9f-3f55-428a-a58b-7abb89ce125a",
+                  "logic": "and",
+                  "name": "resource_id",
+                  "op": "=",
+                  "type": "",
+                  "value": "/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/aks-chinachem-hk-poc/providers/microsoft.sql/servers/sql-chinachem-hk-poc-0959/databases/properties",
+                  "values": []
+                },
+                {
+                  "id": "f9ba55c3-3d89-4e27-a851-54db7a5d2532",
+                  "logic": "and",
+                  "name": "account_name",
+                  "op": "=",
+                  "type": "",
+                  "value": "CCG_AKS_SQL_HK",
+                  "values": []
+                }
+              ],
+              "funcList": [],
+              "groupBy": [],
+              "groupByTime": "",
+              "index": "",
+              "indexes": [],
+              "interval": "",
+              "labelOp": "",
+              "namespace": "metric",
+              "q": "M::`azure_sql_servers_databases`:(last(`full_backup_size_bytes_maximum`) AS `data`) { `resource_id` = '/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/aks-chinachem-hk-poc/providers/microsoft.sql/servers/sql-chinachem-hk-poc-0959/databases/properties' and `account_name` = 'CCG_AKS_SQL_HK' }",
+              "queryFuncs": [],
+              "type": "dql",
+              "withLabels": []
+            },
+            "type": "singlestat",
+            "unit": ""
+          }
+        ],
+        "type": "singlestat",
+        "uuid": "chrt_b86f1be9201d4b01aff9e4bd2b51ceb9"
+      },
+      {
+        "chartGroupUUID": "chtg_24ed321ca2604a99ad03592ca92e831f",
+        "extend": {
+          "fixedGroupByTime": null,
+          "fixedTime": "",
+          "isRefresh": false,
+          "settings": {
+            "alias": [],
+            "bgColor": "",
+            "changeWorkspace": false,
+            "colors": [],
+            "compareType": "",
+            "currentChartType": "singlestat",
+            "downsample": "last",
+            "fixedTime": "",
+            "fontColor": "#7AB2EF",
+            "globalUnit": [
+              "digital",
+              "B"
+            ],
+            "isSampling": true,
+            "isTimeInterval": false,
+            "levels": [],
+            "lineColor": "#3AB8FF",
+            "mappings": [],
+            "openCompare": false,
+            "openThousandsSeparator": true,
+            "precision": "2",
+            "sequenceChartType": "line",
+            "showFieldMapping": false,
+            "showLine": true,
+            "showLineAxis": false,
+            "showTitle": true,
+            "timeInterval": "auto",
+            "titleDesc": "",
+            "unitType": "global",
+            "units": []
+          }
+        },
+        "group": {
+          "name": "overview"
+        },
+        "name": "日志备份",
+        "pos": {
+          "h": 5,
+          "w": 5,
+          "x": 19,
+          "y": 15
+        },
+        "prevGroupName": null,
+        "queries": [
+          {
+            "color": "",
+            "datasource": "dataflux",
+            "name": "",
+            "qtype": "dql",
+            "query": {
+              "alias": "data",
+              "code": "A",
+              "dataSource": "azure_sql_servers_databases",
+              "dataSourceFunc": "",
+              "field": "log_backup_size_bytes_maximum",
+              "fieldFunc": "last",
+              "fill": null,
+              "fillNum": null,
+              "filters": [
+                {
+                  "id": "989c5264-2fd8-4191-ab10-eaca54803cee",
+                  "logic": "and",
+                  "name": "resource_id",
+                  "op": "=",
+                  "type": "",
+                  "value": "/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/aks-chinachem-hk-poc/providers/microsoft.sql/servers/sql-chinachem-hk-poc-0959/databases/properties",
+                  "values": []
+                },
+                {
+                  "id": "ca303c2f-6539-454a-ac12-067a8fadd629",
+                  "logic": "and",
+                  "name": "account_name",
+                  "op": "=",
+                  "type": "",
+                  "value": "CCG_AKS_SQL_HK",
+                  "values": []
+                }
+              ],
+              "funcList": [],
+              "groupBy": [],
+              "groupByTime": "",
+              "index": "",
+              "indexes": [],
+              "interval": "",
+              "labelOp": "",
+              "namespace": "metric",
+              "q": "M::`azure_sql_servers_databases`:(last(`log_backup_size_bytes_maximum`) AS `data`) { `resource_id` = '/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/aks-chinachem-hk-poc/providers/microsoft.sql/servers/sql-chinachem-hk-poc-0959/databases/properties' and `account_name` = 'CCG_AKS_SQL_HK' }",
+              "queryFuncs": [],
+              "type": "dql",
+              "withLabels": []
+            },
+            "type": "singlestat",
+            "unit": ""
+          }
+        ],
+        "type": "singlestat",
+        "uuid": "chrt_27e128f5885443aeaf9b7a4d7691ba42"
+      },
+      {
+        "chartGroupUUID": "chtg_24ed321ca2604a99ad03592ca92e831f",
+        "extend": {
+          "fixedGroupByTime": null,
+          "fixedTime": "",
+          "isRefresh": true,
+          "settings": {
+            "alias": [],
+            "bgColor": "",
+            "changeWorkspace": false,
+            "colors": [],
+            "compareType": "",
+            "currentChartType": "singlestat",
+            "downsample": "last",
+            "fixedTime": "",
+            "fontColor": "#7AB2EF",
+            "globalUnit": [
+              "percent",
+              "percent"
+            ],
+            "isSampling": true,
+            "isTimeInterval": false,
+            "levels": [],
+            "lineColor": "#3AB8FF",
+            "mappings": [],
+            "openCompare": false,
+            "openThousandsSeparator": true,
+            "precision": "2",
+            "sequenceChartType": "line",
+            "showFieldMapping": false,
+            "showLine": true,
+            "showLineAxis": false,
+            "showTitle": true,
+            "timeInterval": "auto",
+            "titleDesc": "",
+            "unitType": "global",
+            "units": []
+          }
+        },
+        "group": {
+          "name": "overview"
+        },
+        "name": "日志写入（%）",
+        "pos": {
+          "h": 5,
+          "w": 5,
+          "x": 19,
+          "y": 10
+        },
+        "prevGroupName": null,
+        "queries": [
+          {
+            "color": "",
+            "datasource": "dataflux",
+            "name": "",
+            "qtype": "dql",
+            "query": {
+              "alias": "data",
+              "code": "A",
+              "dataSource": "azure_sql_servers_databases",
+              "dataSourceFunc": "",
+              "field": "log_write_percent_average",
+              "fieldFunc": "last",
+              "fill": null,
+              "fillNum": null,
+              "filters": [
+                {
+                  "id": "e802e36b-935c-43d3-94fc-e43b1ef81f64",
+                  "logic": "and",
+                  "name": "resource_id",
+                  "op": "=",
+                  "type": "",
+                  "value": "/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/aks-chinachem-hk-poc/providers/microsoft.sql/servers/sql-chinachem-hk-poc-0959/databases/properties",
+                  "values": []
+                },
+                {
+                  "id": "cb0d4635-2a31-4cf7-9fca-bd0afeb6c7c8",
+                  "logic": "and",
+                  "name": "account_name",
+                  "op": "=",
+                  "type": "",
+                  "value": "CCG_AKS_SQL_HK",
+                  "values": []
+                }
+              ],
+              "funcList": [],
+              "groupBy": [],
+              "groupByTime": "",
+              "index": "",
+              "indexes": [],
+              "interval": "",
+              "labelOp": "",
+              "namespace": "metric",
+              "q": "M::`azure_sql_servers_databases`:(last(`log_write_percent_average`) AS `data`) { `resource_id` = '/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/aks-chinachem-hk-poc/providers/microsoft.sql/servers/sql-chinachem-hk-poc-0959/databases/properties' and `account_name` = 'CCG_AKS_SQL_HK' }",
+              "queryFuncs": [],
+              "type": "dql",
+              "withLabels": []
+            },
+            "type": "singlestat",
+            "unit": ""
+          }
+        ],
+        "type": "singlestat",
+        "uuid": "chrt_11cb5ed52ec844089740c94341c4a94b"
+      },
+      {
+        "chartGroupUUID": "chtg_24ed321ca2604a99ad03592ca92e831f",
+        "extend": {
+          "fixedGroupByTime": null,
+          "fixedTime": "",
+          "isRefresh": true,
+          "settings": {
+            "alias": [],
+            "changeWorkspace": false,
+            "chartType": "areaLine",
+            "colors": [],
+            "compareType": [],
+            "connectNulls": true,
+            "currentChartType": "sequence",
+            "fixedTime": "",
+            "globalUnit": [
+              "percent",
+              "percent"
+            ],
+            "isPercent": false,
+            "isSampling": true,
+            "isTimeInterval": true,
+            "legendPostion": "none",
+            "legendValues": "",
+            "levels": [],
+            "mainMeasurementQueryCode": "A",
+            "maxPointCount": null,
+            "onlyShowGroupName": false,
+            "openCompare": false,
+            "openStack": false,
+            "openThousandsSeparator": true,
+            "precision": "2",
+            "showFieldMapping": false,
+            "showLabel": false,
+            "showLine": false,
+            "showTitle": true,
+            "slimit": 20,
+            "sorderByOrder": "desc",
+            "stackType": "time",
+            "timeInterval": "auto",
+            "titleDesc": "",
+            "unitType": "global",
+            "units": [],
+            "xAxisShowType": "time",
+            "yAxixMaxVal": null,
+            "yAxixMinVal": null
+          }
+        },
+        "group": {
+          "name": "overview"
+        },
+        "name": "物理数据读取（%）",
+        "pos": {
+          "h": 10,
+          "w": 8,
+          "x": 0,
+          "y": 20
+        },
+        "prevGroupName": null,
+        "queries": [
+          {
+            "color": "",
+            "datasource": "dataflux",
+            "name": "",
+            "qtype": "dql",
+            "query": {
+              "alias": "data",
+              "code": "A",
+              "dataSource": "azure_sql_servers_databases",
+              "dataSourceFunc": "",
+              "field": "physical_data_read_percent_average",
+              "fieldFunc": "last",
+              "fill": null,
+              "fillNum": null,
+              "filters": [
+                {
+                  "id": "dc4459bf-822d-43e1-836a-5f3fb19d36d0",
+                  "logic": "and",
+                  "name": "resource_id",
+                  "op": "=",
+                  "type": "",
+                  "value": "/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/aks-chinachem-hk-poc/providers/microsoft.sql/servers/sql-chinachem-hk-poc-0959/databases/properties",
+                  "values": []
+                },
+                {
+                  "id": "c874f684-5ce0-4a07-b63f-37961200c489",
+                  "logic": "and",
+                  "name": "account_name",
+                  "op": "=",
+                  "type": "",
+                  "value": "CCG_AKS_SQL_HK",
+                  "values": []
+                }
+              ],
+              "funcList": [],
+              "groupBy": [],
+              "groupByTime": "",
+              "index": "",
+              "indexes": [],
+              "interval": "",
+              "labelOp": "",
+              "namespace": "metric",
+              "q": "M::`azure_sql_servers_databases`:(last(`physical_data_read_percent_average`) AS `data`) { `resource_id` = '/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/aks-chinachem-hk-poc/providers/microsoft.sql/servers/sql-chinachem-hk-poc-0959/databases/properties' and `account_name` = 'CCG_AKS_SQL_HK' }",
+              "queryFuncs": [],
+              "type": "dql",
+              "withLabels": []
+            },
+            "type": "sequence",
+            "unit": ""
+          }
+        ],
+        "type": "sequence",
+        "uuid": "chrt_008603bdb6a14cc2b71fbbc20956d487"
+      },
+      {
+        "chartGroupUUID": "chtg_24ed321ca2604a99ad03592ca92e831f",
+        "extend": {
+          "fixedGroupByTime": null,
+          "fixedTime": "",
+          "isRefresh": false,
+          "settings": {
+            "alias": [],
+            "bgColor": "",
+            "changeWorkspace": false,
+            "colors": [],
+            "compareType": "",
+            "currentChartType": "singlestat",
+            "downsample": "last",
+            "fixedTime": "",
+            "fontColor": "#B456ED",
+            "globalUnit": [],
+            "isSampling": true,
+            "isTimeInterval": false,
+            "levels": [
+              {
+                "bgColor": "",
+                "fontColor": "#B456ED",
+                "lineColor": "",
+                "operation": "=",
+                "value": [
+                  "N/A"
+                ]
+              },
+              {
+                "bgColor": "",
+                "fontColor": "#B456ED",
+                "lineColor": "",
+                "operation": ">=",
+                "value": [
+                  "0"
+                ]
+              }
+            ],
+            "lineColor": "#3AB8FF",
+            "mappings": [
+              {
+                "mappingVal": "0",
+                "operation": "=",
+                "originalVal": [
+                  "N/A"
+                ]
+              }
+            ],
+            "openCompare": false,
+            "openThousandsSeparator": true,
+            "precision": "2",
+            "sequenceChartType": "line",
+            "showFieldMapping": false,
+            "showLine": false,
+            "showLineAxis": false,
+            "showTitle": true,
+            "timeInterval": "auto",
+            "titleDesc": "",
+            "unitType": "global",
+            "units": []
+          }
+        },
+        "group": {
+          "name": "overview"
+        },
+        "name": "会话数",
+        "pos": {
+          "h": 5,
+          "w": 5,
+          "x": 19,
+          "y": 5
+        },
+        "prevGroupName": null,
+        "queries": [
+          {
+            "color": "",
+            "datasource": "dataflux",
+            "name": "",
+            "qtype": "dql",
+            "query": {
+              "alias": "data",
+              "code": "A",
+              "dataSource": "azure_sql_servers_databases",
+              "dataSourceFunc": "",
+              "field": "sessions_count_average",
+              "fieldFunc": "last",
+              "fill": null,
+              "fillNum": null,
+              "filters": [
+                {
+                  "id": "9c654a94-57bb-457d-a32b-abb5d1651e00",
+                  "logic": "and",
+                  "name": "resource_id",
+                  "op": "=",
+                  "type": "",
+                  "value": "/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/aks-chinachem-hk-poc/providers/microsoft.sql/servers/sql-chinachem-hk-poc-0959/databases/properties",
+                  "values": []
+                },
+                {
+                  "id": "8f214948-5f19-4cb5-a408-fa7e3fc5257e",
+                  "logic": "and",
+                  "name": "account_name",
+                  "op": "=",
+                  "type": "",
+                  "value": "CCG_AKS_SQL_HK",
+                  "values": []
+                }
+              ],
+              "funcList": [],
+              "groupBy": [],
+              "groupByTime": "",
+              "index": "",
+              "indexes": [],
+              "interval": "",
+              "labelOp": "",
+              "namespace": "metric",
+              "q": "M::`azure_sql_servers_databases`:(last(`sessions_count_average`) AS `data`) { `resource_id` = '/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/aks-chinachem-hk-poc/providers/microsoft.sql/servers/sql-chinachem-hk-poc-0959/databases/properties' and `account_name` = 'CCG_AKS_SQL_HK' }",
+              "queryFuncs": [],
+              "type": "dql",
+              "withLabels": []
+            },
+            "type": "singlestat",
+            "unit": ""
+          }
+        ],
+        "type": "singlestat",
+        "uuid": "chrt_634504beb2d7433c8f29139002d764ca"
+      },
+      {
+        "chartGroupUUID": "chtg_24ed321ca2604a99ad03592ca92e831f",
+        "extend": {
+          "fixedGroupByTime": null,
+          "fixedTime": "",
+          "isRefresh": true,
+          "settings": {
+            "alias": [],
+            "changeWorkspace": false,
+            "chartType": "areaLine",
+            "colors": [],
+            "compareType": [],
+            "connectNulls": true,
+            "currentChartType": "sequence",
+            "fixedTime": "",
+            "globalUnit": [
+              "percent",
+              "percent"
+            ],
+            "isPercent": false,
+            "isSampling": true,
+            "isTimeInterval": true,
+            "legendPostion": "none",
+            "legendValues": "",
+            "levels": [],
+            "mainMeasurementQueryCode": "A",
+            "maxPointCount": null,
+            "onlyShowGroupName": false,
+            "openCompare": false,
+            "openStack": false,
+            "openThousandsSeparator": true,
+            "precision": "2",
+            "showFieldMapping": false,
+            "showLabel": false,
+            "showLine": false,
+            "showTitle": true,
+            "slimit": 20,
+            "sorderByOrder": "desc",
+            "stackType": "time",
+            "timeInterval": "auto",
+            "titleDesc": "",
+            "unitType": "global",
+            "units": [],
+            "xAxisShowType": "time",
+            "yAxixMaxVal": null,
+            "yAxixMinVal": null
+          }
+        },
+        "group": {
+          "name": "overview"
+        },
+        "name": "工作线程百分比",
+        "pos": {
+          "h": 10,
+          "w": 8,
+          "x": 8,
+          "y": 20
+        },
+        "prevGroupName": null,
+        "queries": [
+          {
+            "color": "",
+            "datasource": "dataflux",
+            "name": "",
+            "qtype": "dql",
+            "query": {
+              "alias": "data",
+              "code": "A",
+              "dataSource": "azure_sql_servers_databases",
+              "dataSourceFunc": "",
+              "field": "workers_percent_average",
+              "fieldFunc": "last",
+              "fill": null,
+              "fillNum": null,
+              "filters": [
+                {
+                  "id": "b1135589-0d6c-4464-a19d-d863ec82829d",
+                  "logic": "and",
+                  "name": "resource_id",
+                  "op": "=",
+                  "type": "",
+                  "value": "/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/aks-chinachem-hk-poc/providers/microsoft.sql/servers/sql-chinachem-hk-poc-0959/databases/properties",
+                  "values": []
+                },
+                {
+                  "id": "11fd9f67-3869-4111-b990-b8b6b181ce06",
+                  "logic": "and",
+                  "name": "account_name",
+                  "op": "=",
+                  "type": "",
+                  "value": "CCG_AKS_SQL_HK",
+                  "values": []
+                }
+              ],
+              "funcList": [],
+              "groupBy": [],
+              "groupByTime": "",
+              "index": "",
+              "indexes": [],
+              "interval": "",
+              "labelOp": "",
+              "namespace": "metric",
+              "q": "M::`azure_sql_servers_databases`:(last(`workers_percent_average`) AS `data`) { `resource_id` = '/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/aks-chinachem-hk-poc/providers/microsoft.sql/servers/sql-chinachem-hk-poc-0959/databases/properties' and `account_name` = 'CCG_AKS_SQL_HK' }",
+              "queryFuncs": [],
+              "type": "dql",
+              "withLabels": []
+            },
+            "type": "sequence",
+            "unit": ""
+          }
+        ],
+        "type": "sequence",
+        "uuid": "chrt_5ed974c5ee36446c8d1e1d050f65654d"
+      },
+      {
+        "chartGroupUUID": "chtg_24ed321ca2604a99ad03592ca92e831f",
+        "extend": {
+          "fixedGroupByTime": null,
+          "fixedTime": "",
+          "isRefresh": true,
+          "settings": {
+            "alias": [],
+            "changeWorkspace": false,
+            "chartType": "areaLine",
+            "colors": [],
+            "compareType": [],
+            "connectNulls": true,
+            "currentChartType": "sequence",
+            "fixedTime": "",
+            "globalUnit": [
+              "percent",
+              "percent"
+            ],
+            "isPercent": false,
+            "isSampling": true,
+            "isTimeInterval": true,
+            "legendPostion": "none",
+            "legendValues": "",
+            "levels": [],
+            "mainMeasurementQueryCode": "A",
+            "maxPointCount": null,
+            "onlyShowGroupName": false,
+            "openCompare": false,
+            "openStack": false,
+            "openThousandsSeparator": true,
+            "precision": "2",
+            "showFieldMapping": false,
+            "showLabel": false,
+            "showLine": false,
+            "showTitle": true,
+            "slimit": 20,
+            "sorderByOrder": "desc",
+            "stackType": "time",
+            "timeInterval": "auto",
+            "titleDesc": "",
+            "unitType": "global",
+            "units": [],
+            "xAxisShowType": "time",
+            "yAxixMaxVal": null,
+            "yAxixMinVal": null
+          }
+        },
+        "group": {
+          "name": "overview"
+        },
+        "name": "XTP存储百分比",
+        "pos": {
+          "h": 10,
+          "w": 8,
+          "x": 16,
+          "y": 20
+        },
+        "prevGroupName": null,
+        "queries": [
+          {
+            "color": "",
+            "datasource": "dataflux",
+            "name": "",
+            "qtype": "dql",
+            "query": {
+              "alias": "data",
+              "code": "A",
+              "dataSource": "azure_sql_servers_databases",
+              "dataSourceFunc": "",
+              "field": "xtp_storage_percent_average",
+              "fieldFunc": "last",
+              "fill": null,
+              "fillNum": null,
+              "filters": [
+                {
+                  "id": "bd1ff4ec-5733-4c18-a71a-d6318ada3450",
+                  "logic": "and",
+                  "name": "resource_id",
+                  "op": "=",
+                  "type": "",
+                  "value": "/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/aks-chinachem-hk-poc/providers/microsoft.sql/servers/sql-chinachem-hk-poc-0959/databases/properties",
+                  "values": []
+                },
+                {
+                  "id": "acf9439b-67c9-4ed4-8ab7-d5c5d665c2a7",
+                  "logic": "and",
+                  "name": "account_name",
+                  "op": "=",
+                  "type": "",
+                  "value": "CCG_AKS_SQL_HK",
+                  "values": []
+                }
+              ],
+              "funcList": [],
+              "groupBy": [],
+              "groupByTime": "",
+              "index": "",
+              "indexes": [],
+              "interval": "",
+              "labelOp": "",
+              "namespace": "metric",
+              "q": "M::`azure_sql_servers_databases`:(last(`xtp_storage_percent_average`) AS `data`) { `resource_id` = '/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/aks-chinachem-hk-poc/providers/microsoft.sql/servers/sql-chinachem-hk-poc-0959/databases/properties' and `account_name` = 'CCG_AKS_SQL_HK' }",
+              "queryFuncs": [],
+              "type": "dql",
+              "withLabels": []
+            },
+            "type": "sequence",
+            "unit": ""
+          }
+        ],
+        "type": "sequence",
+        "uuid": "chrt_72b15bbee8f640df9a8694c4a765b662"
+      },
+      {
+        "chartGroupUUID": "chtg_6453d0b81d784d2cbc8e0a256e902ca5",
+        "extend": {
+          "fixedTime": "",
+          "isRefresh": false,
+          "settings": {
+            "alias": [],
+            "changeWorkspace": false,
+            "chartType": "areaLine",
+            "colors": [],
+            "compareType": [],
+            "connectNulls": true,
+            "currentChartType": "sequence",
+            "fixedTime": "",
+            "globalUnit": [
+              "percent",
+              "percent"
+            ],
+            "isPercent": false,
+            "isSampling": true,
+            "isTimeInterval": true,
+            "legendPostion": "none",
+            "legendValues": "",
+            "levels": [],
+            "mainMeasurementQueryCode": "A",
+            "maxPointCount": null,
+            "onlyShowGroupName": false,
+            "openCompare": false,
+            "openStack": false,
+            "openThousandsSeparator": true,
+            "precision": "2",
+            "showFieldMapping": false,
+            "showLabel": false,
+            "showLine": false,
+            "showTitle": true,
+            "slimit": 20,
+            "sorderByOrder": "desc",
+            "stackType": "time",
+            "timeInterval": "auto",
+            "titleDesc": "",
+            "unitType": "global",
+            "units": [],
+            "xAxisShowType": "time",
+            "yAxixMaxVal": null,
+            "yAxixMinVal": null
+          }
+        },
+        "group": {
+          "name": "App"
+        },
+        "name": "SQL 实例内存使用率",
+        "pos": {
+          "h": 11,
+          "w": 12,
+          "x": 12,
+          "y": 6
+        },
+        "prevGroupName": null,
+        "queries": [
+          {
+            "color": "",
+            "datasource": "dataflux",
+            "name": "",
+            "qtype": "dql",
+            "query": {
+              "alias": "data",
+              "code": "A",
+              "dataSource": "azure_sql_servers_databases",
+              "dataSourceFunc": "",
+              "field": "sqlserver_process_memory_percent_maximum",
+              "fieldFunc": "last",
+              "fill": null,
+              "fillNum": null,
+              "filters": [
+                {
+                  "id": "e8fa78e7-c007-4015-ac1b-fd6d59efe514",
+                  "logic": "and",
+                  "name": "resource_id",
+                  "op": "=",
+                  "type": "",
+                  "value": "/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/aks-chinachem-hk-poc/providers/microsoft.sql/servers/sql-chinachem-hk-poc-0959/databases/properties",
+                  "values": []
+                },
+                {
+                  "id": "07af99c9-2343-432f-a316-59f72a96a6e7",
+                  "logic": "and",
+                  "name": "account_name",
+                  "op": "=",
+                  "type": "",
+                  "value": "CCG_AKS_SQL_HK",
+                  "values": []
+                }
+              ],
+              "funcList": [],
+              "groupBy": [
+                "resource_group"
+              ],
+              "groupByTime": "",
+              "index": "",
+              "indexes": [],
+              "interval": "",
+              "labelOp": "",
+              "namespace": "metric",
+              "q": "M::`azure_sql_servers_databases`:(last(sqlserver_process_memory_percent_maximum) AS `data`) { `resource_id` = '/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/aks-chinachem-hk-poc/providers/microsoft.sql/servers/sql-chinachem-hk-poc-0959/databases/properties' and `account_name` = 'CCG_AKS_SQL_HK' } BY `resource_group`",
+              "queryFuncs": [],
+              "type": "dql",
+              "withLabels": []
+            },
+            "type": "sequence",
+            "unit": ""
+          }
+        ],
+        "type": "sequence",
+        "uuid": "chrt_e1dd5f1b02b94aaea2710cb2bdde7066"
+      },
+      {
+        "chartGroupUUID": "chtg_6453d0b81d784d2cbc8e0a256e902ca5",
+        "extend": {
+          "fixedTime": "",
+          "isRefresh": false,
+          "settings": {
+            "alias": [],
+            "changeWorkspace": false,
+            "chartType": "areaLine",
+            "colors": [],
+            "compareType": [],
+            "connectNulls": true,
+            "currentChartType": "sequence",
+            "fixedTime": "",
+            "globalUnit": [
+              "percent",
+              "percent"
+            ],
+            "isPercent": false,
+            "isSampling": true,
+            "isTimeInterval": true,
+            "legendPostion": "none",
+            "legendValues": "",
+            "levels": [],
+            "mainMeasurementQueryCode": "A",
+            "maxPointCount": null,
+            "onlyShowGroupName": false,
+            "openCompare": false,
+            "openStack": false,
+            "openThousandsSeparator": true,
+            "precision": "2",
+            "showFieldMapping": false,
+            "showLabel": false,
+            "showLine": false,
+            "showTitle": true,
+            "slimit": 20,
+            "sorderByOrder": "desc",
+            "stackType": "time",
+            "timeInterval": "auto",
+            "titleDesc": "",
+            "unitType": "global",
+            "units": [],
+            "xAxisShowType": "time",
+            "yAxixMaxVal": null,
+            "yAxixMinVal": null
+          }
+        },
+        "group": {
+          "name": "App"
+        },
+        "name": "SQL 实例 CPU 使用率",
+        "pos": {
+          "h": 11,
+          "w": 12,
+          "x": 0,
+          "y": 6
+        },
+        "prevGroupName": null,
+        "queries": [
+          {
+            "color": "",
+            "datasource": "dataflux",
+            "name": "",
+            "qtype": "dql",
+            "query": {
+              "alias": "data",
+              "code": "A",
+              "dataSource": "azure_sql_servers_databases",
+              "dataSourceFunc": "",
+              "field": "sql_instance_cpu_percent_maximum",
+              "fieldFunc": "last",
+              "fill": null,
+              "fillNum": null,
+              "filters": [
+                {
+                  "id": "ab6a516e-7e63-4ec6-83d8-8c1a19097423",
+                  "logic": "and",
+                  "name": "resource_id",
+                  "op": "=",
+                  "type": "",
+                  "value": "/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/aks-chinachem-hk-poc/providers/microsoft.sql/servers/sql-chinachem-hk-poc-0959/databases/properties",
+                  "values": []
+                },
+                {
+                  "id": "8b925e6a-ac64-42a0-af0a-0aaba40619fc",
+                  "logic": "and",
+                  "name": "account_name",
+                  "op": "=",
+                  "type": "",
+                  "value": "CCG_AKS_SQL_HK",
+                  "values": []
+                }
+              ],
+              "funcList": [],
+              "groupBy": [
+                "resource_group"
+              ],
+              "groupByTime": "",
+              "index": "",
+              "indexes": [],
+              "interval": "",
+              "labelOp": "",
+              "namespace": "metric",
+              "q": "M::`azure_sql_servers_databases`:(last(`sql_instance_cpu_percent_maximum`) AS `data`) { `resource_id` = '/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/aks-chinachem-hk-poc/providers/microsoft.sql/servers/sql-chinachem-hk-poc-0959/databases/properties' and `account_name` = 'CCG_AKS_SQL_HK' } BY `resource_group`",
+              "queryFuncs": [],
+              "type": "dql",
+              "withLabels": []
+            },
+            "type": "sequence",
+            "unit": ""
+          }
+        ],
+        "type": "sequence",
+        "uuid": "chrt_7c24dbfec27f452783668dc476440ebc"
+      },
+      {
+        "chartGroupUUID": "chtg_24ed321ca2604a99ad03592ca92e831f",
+        "extend": {
+          "fixedGroupByTime": null,
+          "fixedTime": "",
+          "isRefresh": false,
+          "settings": {
+            "alias": [],
+            "bgColor": "",
+            "changeWorkspace": false,
+            "colors": [],
+            "compareType": "",
+            "currentChartType": "singlestat",
+            "downsample": "last",
+            "fixedTime": "",
+            "fontColor": "#7AB2EF",
+            "globalUnit": [
+              "digital",
+              "B"
+            ],
+            "isSampling": true,
+            "isTimeInterval": false,
+            "levels": [],
+            "lineColor": "#3AB8FF",
+            "mappings": [],
+            "openCompare": false,
+            "openThousandsSeparator": true,
+            "precision": "2",
+            "sequenceChartType": "line",
+            "showFieldMapping": false,
+            "showLine": true,
+            "showLineAxis": false,
+            "showTitle": true,
+            "timeInterval": "auto",
+            "titleDesc": "",
+            "unitType": "global",
+            "units": []
+          }
+        },
+        "group": {
+          "name": "overview"
+        },
+        "name": "已用数据空间",
+        "pos": {
+          "h": 5,
+          "w": 5,
+          "x": 14,
+          "y": 0
+        },
+        "prevGroupName": null,
+        "queries": [
+          {
+            "color": "",
+            "datasource": "dataflux",
+            "name": "",
+            "qtype": "dql",
+            "query": {
+              "alias": "data",
+              "code": "A",
+              "dataSource": "azure_sql_servers_databases",
+              "dataSourceFunc": "",
+              "field": "storage_maximum",
+              "fieldFunc": "last",
+              "fill": null,
+              "fillNum": null,
+              "filters": [
+                {
+                  "id": "0d4a94c8-a5cf-4398-8f48-593b41c1cd5a",
+                  "logic": "and",
+                  "name": "resource_id",
+                  "op": "=",
+                  "type": "",
+                  "value": "/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/aks-chinachem-hk-poc/providers/microsoft.sql/servers/sql-chinachem-hk-poc-0959/databases/properties",
+                  "values": []
+                },
+                {
+                  "id": "6c531ecf-db6c-4047-825a-b72fe69d9f2b",
+                  "logic": "and",
+                  "name": "account_name",
+                  "op": "=",
+                  "type": "",
+                  "value": "CCG_AKS_SQL_HK",
+                  "values": []
+                }
+              ],
+              "funcList": [],
+              "groupBy": [],
+              "groupByTime": "",
+              "index": "",
+              "indexes": [],
+              "interval": "",
+              "labelOp": "",
+              "namespace": "metric",
+              "q": "M::`azure_sql_servers_databases`:(last(`storage_maximum`) AS `data`) { `resource_id` = '/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/aks-chinachem-hk-poc/providers/microsoft.sql/servers/sql-chinachem-hk-poc-0959/databases/properties' and `account_name` = 'CCG_AKS_SQL_HK' }",
+              "queryFuncs": [],
+              "type": "dql",
+              "withLabels": []
+            },
+            "type": "singlestat",
+            "unit": ""
+          }
+        ],
+        "type": "singlestat",
+        "uuid": "chrt_3d491497a3744789a43e1bc73e2e5343"
+      },
+      {
+        "chartGroupUUID": "chtg_24ed321ca2604a99ad03592ca92e831f",
+        "extend": {
+          "fixedGroupByTime": null,
+          "fixedTime": "",
+          "isRefresh": true,
+          "settings": {
+            "alias": [],
+            "bgColor": "",
+            "changeWorkspace": false,
+            "colors": [],
+            "compareType": "",
+            "currentChartType": "singlestat",
+            "downsample": "last",
+            "fixedTime": "",
+            "fontColor": "#7AB2EF",
+            "globalUnit": [
+              "percent",
+              "percent"
+            ],
+            "isSampling": true,
+            "isTimeInterval": false,
+            "levels": [],
+            "lineColor": "#3AB8FF",
+            "mappings": [],
+            "openCompare": false,
+            "openThousandsSeparator": true,
+            "precision": "2",
+            "sequenceChartType": "line",
+            "showFieldMapping": false,
+            "showLine": true,
+            "showLineAxis": false,
+            "showTitle": true,
+            "timeInterval": "auto",
+            "titleDesc": "",
+            "unitType": "global",
+            "units": []
+          }
+        },
+        "group": {
+          "name": "overview"
+        },
+        "name": "已用数据空间百分百",
+        "pos": {
+          "h": 5,
+          "w": 5,
+          "x": 19,
+          "y": 0
+        },
+        "prevGroupName": null,
+        "queries": [
+          {
+            "color": "",
+            "datasource": "dataflux",
+            "name": "",
+            "qtype": "dql",
+            "query": {
+              "alias": "data",
+              "code": "A",
+              "dataSource": "azure_sql_servers_databases",
+              "dataSourceFunc": "",
+              "field": "storage_percent_maximum",
+              "fieldFunc": "last",
+              "fill": null,
+              "fillNum": null,
+              "filters": [
+                {
+                  "id": "fa192437-5f5d-47fa-812d-89321962a1d9",
+                  "logic": "and",
+                  "name": "resource_id",
+                  "op": "=",
+                  "type": "",
+                  "value": "/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/aks-chinachem-hk-poc/providers/microsoft.sql/servers/sql-chinachem-hk-poc-0959/databases/properties",
+                  "values": []
+                },
+                {
+                  "id": "aadd9e2f-ab13-444f-9bf6-7abbf8ecab06",
+                  "logic": "and",
+                  "name": "account_name",
+                  "op": "=",
+                  "type": "",
+                  "value": "CCG_AKS_SQL_HK",
+                  "values": []
+                }
+              ],
+              "funcList": [],
+              "groupBy": [],
+              "groupByTime": "",
+              "index": "",
+              "indexes": [],
+              "interval": "",
+              "labelOp": "",
+              "namespace": "metric",
+              "q": "M::`azure_sql_servers_databases`:(last(`storage_percent_maximum`) AS `data`) { `resource_id` = '/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/aks-chinachem-hk-poc/providers/microsoft.sql/servers/sql-chinachem-hk-poc-0959/databases/properties' and `account_name` = 'CCG_AKS_SQL_HK' }",
+              "queryFuncs": [],
+              "type": "dql",
+              "withLabels": []
+            },
+            "type": "singlestat",
+            "unit": ""
+          }
+        ],
+        "type": "singlestat",
+        "uuid": "chrt_b57e864d5cfd41808910e89b0f068c41"
+      }
+    ],
+    "groups": [
+      {
+        "extend": {
+          "colorKey": "style_key4"
+        },
+        "name": "overview"
+      },
+      {
+        "extend": {
+          "colorKey": "default"
+        },
+        "name": "App"
+      }
+    ],
+    "type": "template",
+    "vars": []
+  },
+  "summary": "ccg-aks-sales-api-mssql · properties · Azure SQL Servers",
+  "tagInfo": [],
+  "thumbnail": "",
+  "title": "Azure SQL Servers 监控视图 · AKS properties"
+}
