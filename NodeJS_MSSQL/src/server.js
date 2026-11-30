@@ -11,15 +11,26 @@ app.disable('x-powered-by');
 app.use(express.json({ limit: '64kb' }));
 
 // ============ structured logging (compatible with the original) ============
-function logLine(level, msg, ctx = {}) {
+const tracer = process.env.APM_LOG_TRACER_MODULE ? require(process.env.APM_LOG_TRACER_MODULE) : null;
+
+function traceFields() {
+  const span = tracer?.scope().active();
+  if (!span) return {};
+  const carrier = {};
+  tracer.inject(span.context(), 'log', carrier);
+  return carrier.dd || {};
+}
+
+function logLine(level, msg, ctx = {}, correlation = traceFields()) {
   process.stderr.write(JSON.stringify({
-    ts: new Date().toISOString(), level, msg, ctx,
+    ts: new Date().toISOString(), level, msg, ctx, ...correlation,
   }) + '\n');
 }
 
 // ============ request timing middleware ============
 app.use((req, res, next) => {
   const t0 = Date.now();
+  const requestTrace = traceFields();
   res.on('finish', () => {
     const duration = Date.now() - t0;
     const status = res.statusCode;
@@ -32,7 +43,7 @@ app.use((req, res, next) => {
     if (isApi || status >= 400) {
       logLine(status >= 500 ? 'error' : 'info', 'http_request', {
         path: req.originalUrl, status, duration_ms: duration,
-      });
+      }, requestTrace);
     }
   });
   next();
@@ -237,6 +248,17 @@ app.get('/document/:id', async (req, res) => {
 app.get('/health', (req, res) => res.redirect(302, '/api/health'));
 
 // ============ static frontend ============
+// Return only public RUM settings. The browser token stays in its own mounted file.
+app.get('/guance-rum-config', (req, res) => {
+  res.set('Cache-Control', 'no-store').json({
+    applicationId: process.env.RUM_APPLICATION_ID || 'CCG_K8S_MSSQL',
+    site: process.env.RUM_SITE || 'https://cn6-rum-openway.guance.one',
+    service: process.env.RUM_SERVICE || 'ccg-k8s-web',
+    env: process.env.RUM_ENV || 'test',
+    version: process.env.RUM_VERSION,
+  });
+});
+
 app.use(express.static(path.join(__dirname, '..', 'public'), {
   index: 'index.html',
   etag: false,
