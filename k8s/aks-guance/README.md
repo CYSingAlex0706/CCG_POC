@@ -1,6 +1,6 @@
 # AKS + Azure SQL observability release
 
-This release targets an existing Linux/amd64 AKS deployment named `properties-web-node` with the container `web`, pod label `app=properties-web-node`, and a working Azure SQL connection in MSSQL mode. Its existing Service, ingress, firewall rules, SQL credentials and schema stay under the customer's management. Use the separate [self-managed Kubernetes guide](../guance/README.md) for the legacy environment.
+The AKS image is built from the standalone `app/` directory. Its business code and dependency lockfile come from clean release `c047495`. The additions are browser RUM and ddtrace log correlation. DataKit and its admission operator are installed at cluster level. The image connects to an existing, initialized Azure SQL database. Select a Linux/amd64 node pool.
 
 ## 1. Select the environment
 
@@ -11,14 +11,20 @@ cd k8s/aks-guance
 az account show --query '{subscription:name,id:id}' -o table
 kubectl config get-contexts
 export KUBE_CONTEXT='<customer AKS context>' AKS_NAME='<AKS cluster name>'
-export APP_NAMESPACE='<existing application namespace>' ACR_NAME='<ACR name>'
+export APP_NAMESPACE='<application namespace>' ACR_NAME='<ACR name>'
 export GUANCE_ENV='<environment label>' RUM_APPLICATION_ID='<Hong Kong Web RUM application ID>'
-kubectl --context "$KUBE_CONTEXT" -n "$APP_NAMESPACE" get deploy properties-web-node
+kubectl --context "$KUBE_CONTEXT" create namespace "$APP_NAMESPACE" --dry-run=client -o yaml | kubectl --context "$KUBE_CONTEXT" apply -f -
 ```
 
 Create or select a dedicated Web application in Guance Hong Kong and enable Session Replay. The browser code uses asynchronous CDN loading, 100% RUM/replay/API tracing, same-origin API propagation and input masking. The service names are `ccg-aks-sales-web` and `ccg-aks-sales-api`.
 
 ## 2. Configure the platform once
+
+For a fresh namespace, provision `aks-sales-sql` from your secret manager, or load a protected local env file containing `DB_HOST`, `DB_NAME`, `DB_USER` and `DB_PASSWORD` (one key=value per line). Use the Azure SQL DNS name and an application account that can read the sales data. Confirm AKS can reach SQL over TCP 1433.
+
+```bash
+kubectl --context "$KUBE_CONTEXT" -n "$APP_NAMESPACE" create secret generic aks-sales-sql --from-env-file=/secure/azure-sql.env
+```
 
 In Bash, create the browser Secret using the application's public Client Token. The DataWay URL belongs only in the collector namespace.
 
@@ -49,7 +55,21 @@ Azure SQL metrics come from Guance **Cloud Account Management → Microsoft Azur
 ./release.sh deploy
 ```
 
-The command builds the checked-out Git commit in ACR, pins the image by its build digest and rolls the existing application. It checks MSSQL health, a real application read, RUM configuration and ddtrace injection. Reuse the same environment settings for subsequent releases. Run one release at a time. The application patch expects an image-based deployment. Review existing source mounts or Beacon instrumentation before migrating a different deployment.
+This builds the standalone app in ACR and deploys the returned digest. A fresh namespace receives a web Deployment and a ClusterIP Service on port 80. Route the customer ingress to that Service, or preview with the command below. On an existing clean `properties-web-node` Deployment with container `web` and the matching pod label, the release reuses its SQL settings and Service. The script checks MSSQL health, an application read, RUM settings and ddtrace injection.
+
+```bash
+kubectl --context "$KUBE_CONTEXT" -n "$APP_NAMESPACE" port-forward svc/properties-web-node 18081:80
+# Open http://127.0.0.1:18081/sales.html on the same computer
+```
+
+To release the same image to multiple environments, build it once on the build host with `ACR_NAME` set. Deliver the printed image reference to the release operator.
+
+```bash
+./release.sh build-image
+# On the release host, after setting its environment:
+export RELEASE_IMAGE='<ACR login server>/chinachem/properties-web@sha256:<build digest>'
+./release.sh deploy
+```
 
 Open `/sales.html` through the existing customer URL and perform a document lookup. In Guance, open the session replay, follow its API request to the trace, and check the MSSQL span, host, Pod and logs. Match a log's `trace_id` with the trace. Open the bound SQL view and confirm data for the selected SQL resource. These checks require real browser traffic and workspace access.
 

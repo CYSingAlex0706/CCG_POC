@@ -4,20 +4,16 @@
   if (!response.ok) return;
   const clientToken = (await response.text()).trim();
   if (!/^[0-9a-f]{32}$/i.test(clientToken)) return;
-  const configResponse = await fetch('/guance-rum-config', { cache: 'no-store' });
-  if (!configResponse.ok) return;
-  const { applicationId, site, service, env, version } = await configResponse.json();
   const rum = window.DATAFLUX_RUM = window.DATAFLUX_RUM || {
     q: [], onReady(callback) { this.q.push(callback); }
   };
   rum.onReady(function () {
     window.DATAFLUX_RUM.init({
-      applicationId,
-      site,
+      applicationId: 'CCG_K8S_MSSQL',
+      site: 'https://cn6-rum-openway.guance.one',
       clientToken,
-      service,
-      env,
-      version,
+      service: 'ccg-k8s-web',
+      env: 'test',
       sessionSampleRate: 100,
       sessionReplaySampleRate: 100,
       defaultPrivacyLevel: 'mask-user-input',
