@@ -1,0 +1,39 @@
+---
+spec:
+  template:
+    metadata:
+      labels:
+        admission.datakit/ddtrace-language: nodejs
+      annotations:
+        datakit/web.logs: '[{"source":"ccg-aks-sales-api","service":"ccg-aks-sales-api","pipeline":"ccg-aks-sales.p","from_beginning":true,"tags":{"env":"aks-poc","version":"c047495-aks1"}}]'
+    spec:
+      containers:
+      - name: web
+        env:
+        - name: CCG_POD_NAME
+          valueFrom:
+            fieldRef:
+              fieldPath: metadata.name
+        - name: CCG_NAMESPACE
+          valueFrom:
+            fieldRef:
+              fieldPath: metadata.namespace
+        - name: CCG_NODE
+          valueFrom:
+            fieldRef:
+              fieldPath: spec.nodeName
+        - name: APM_LOG_TRACER_MODULE
+          value: "/datadog-lib/node_modules/dd-trace"
+        volumeMounts:
+        - name: browser
+          mountPath: "/app/public/guance-client-token"
+          subPath: client-token
+          readOnly: true
+        image: akschinachemhkpocregistry.azurecr.io/chinachem/properties-web@sha256:f39ffd4b7fca9c87630eadd97092bd688db14581c4ad14370535df5e6a135289
+      volumes:
+      - name: browser
+        secret:
+          secretName: aks-sales-browser
+          items:
+          - key: client-token
+            path: client-token

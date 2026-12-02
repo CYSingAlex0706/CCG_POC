@@ -1,0 +1,8 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: properties-web-node
+spec:
+  type: ClusterIP
+  selector: {app: properties-web-node}
+  ports: [{name: http, port: 80, targetPort: http}]

@@ -1,0 +1,36 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: properties-web-node
+spec:
+  replicas: 1
+  selector:
+    matchLabels: {app: properties-web-node}
+  template:
+    metadata:
+      labels: {app: properties-web-node}
+    spec:
+      automountServiceAccountToken: false
+      nodeSelector: {kubernetes.io/os: linux, kubernetes.io/arch: amd64}
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 1000
+        seccompProfile: {type: RuntimeDefault}
+      containers:
+      - name: web
+        image: properties-web
+        ports: [{name: http, containerPort: 8080}]
+        securityContext:
+          allowPrivilegeEscalation: false
+          readOnlyRootFilesystem: true
+          capabilities: {drop: [ALL]}
+        envFrom: [{secretRef: {name: aks-sales-sql}}]
+        env:
+        - {name: DATA_MODE, value: mssql}
+        - {name: DB_ENCRYPT, value: "1"}
+        - {name: DB_TRUST_SERVER_CERT, value: "0"}
+        readinessProbe:
+          httpGet: {path: /api/health, port: http}
+        resources:
+          requests: {cpu: 100m, memory: 256Mi}
+          limits: {cpu: "1", memory: 512Mi}
